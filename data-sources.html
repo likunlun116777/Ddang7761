@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据来源声明 - 黄金监控站</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #6C8EBF 0%, #D6E3F8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(108, 142, 191, 0.3);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #6C8EBF 0%, #8FA8C9 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #6C8EBF;
+    }
+
+    .data-source {
+      background: #F5F5F5;
+      border-left: 4px solid #6C8EBF;
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .data-source:hover {
+      box-shadow: 0 4px 12px rgba(108, 142, 191, 0.2);
+      transform: translateX(4px);
+    }
+
+    .data-source-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #6C8EBF;
+      margin-bottom: 8px;
+    }
+
+    .data-source-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .data-source-link {
+      display: inline-flex;
+      align-items: center;
+      color: #6C8EBF;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .data-source-link:hover {
+      color: #5A7AA8;
+      text-decoration: underline;
+    }
+
+    .data-source-link::before {
+      content: "🔗";
+      margin-right: 6px;
+    }
+
+    .disclaimer {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .disclaimer-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #856404;
+      margin-bottom: 10px;
+    }
+
+    .disclaimer-text {
+      font-size: 14px;
+      color: #856404;
+      line-height: 1.8;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .footer a {
+      color: #6C8EBF;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #6C8EBF 0%, #8FA8C9 100%);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      box-shadow: 0 6px 20px rgba(108, 142, 191, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .back-btn::before {
+      content: "← ";
+      margin-right: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 30px 20px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+
+      .data-source {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📊 数据来源声明</h1>
+      <p>我们致力于提供准确、及时的金融数据服务</p>
+    </div>
+
+    <div class="content">
+      <!-- 黄金价格数据来源 -->
+      <div class="section">
+        <h2 class="section-title">💰 黄金价格数据</h2>
+
+        <div class="data-source">
+          <div class="data-source-name">上海期货交易所 (SHFE)</div>
+          <div class="data-source-desc">
+            AU9999 黄金期货合约的实时价格数据,包含开盘价、最高价、最低价、收盘价、成交量等信息。
+          </div>
+          <a href="https://www.shfe.com.cn/" target="_blank" class="data-source-link">
+            访问上海期货交易所官网
+          </a>
+        </div>
+
+        <div class="data-source">
+          <div class="data-source-name">伦敦金 (XAU/USD)</div>
+          <div class="data-source-desc">
+            国际黄金现货价格,以美元/盎司计价,通过聚合多个数据源获取。
+          </div>
+          <a href="https://www.bullionvault.com/gold-price-chart.do" target="_blank" class="data-source-link">
+            查看国际金价走势
+          </a>
+        </div>
+
+        <div class="data-source">
+          <div class="data-source-name">工商银行积存金</div>
+          <div class="data-source-desc">
+            工商银行提供的积存金实时价格,投资者可通过工行App或网银进行积存金交易。
+          </div>
+          <a href="https://www.icbc.com.cn/ICBC/ICBCCOIN/coin_jin.htm" target="_blank" class="data-source-link">
+            访问工商银行官网
+          </a>
+        </div>
+
+        <div class="data-source">
+          <div class="data-source-name">浙商银行积存金</div>
+          <div class="data-source-desc">
+            浙商银行提供的黄金积存产品,实时报价,支持线上交易。
+          </div>
+          <a href="https://www.czbank.com/czbank/ebank/jin_001.jsp" target="_blank" class="data-source-link">
+            访问浙商银行官网
+          </a>
+        </div>
+      </div>
+
+      <!-- 新闻资讯数据来源 -->
+      <div class="section">
+        <h2 class="section-title">📰 新闻资讯数据</h2>
+
+        <div class="data-source">
+          <div class="data-source-name">金十数据</div>
+          <div class="data-source-desc">
+            专业的金融市场数据提供商,提供实时财经资讯、黄金市场动态、央行政策解读等内容。
+          </div>
+          <a href="https://www.jin10.com/" target="_blank" class="data-source-link">
+            访问金十数据官网
+          </a>
+        </div>
+
+        <div class="data-source">
+          <div class="data-source-name">新浪财经 RSS</div>
+          <div class="data-source-desc">
+            新浪财经提供的实时新闻订阅源,涵盖黄金市场、宏观经济等重要资讯。
+          </div>
+          <a href="https://finance.sina.com.cn/" target="_blank" class="data-source-link">
+            访问新浪财经
+          </a>
+        </div>
+      </div>
+
+      <!-- 天气数据来源 -->
+      <div class="section">
+        <h2 class="section-title">🌤️ 天气数据</h2>
+
+        <div class="data-source">
+          <div class="data-source-name">Open-Meteo API</div>
+          <div class="data-source-desc">
+            开源的天气 API,提供全球各地的实时天气数据,包括温度、湿度、风速等信息。
+          </div>
+          <a href="https://open-meteo.com/" target="_blank" class="data-source-link">
+            访问 Open-Meteo 官网
+          </a>
+        </div>
+      </div>
+
+      <!-- AI客服数据来源 -->
+      <div class="section">
+        <h2 class="section-title">🤖 AI客服服务</h2>
+
+        <div class="data-source">
+          <div class="data-source-name">DeepSeek API</div>
+          <div class="data-source-desc">
+            由深度求索(DeepSeek)提供的强大AI模型,用于智能客服和投资咨询服务。
+          </div>
+          <a href="https://www.deepseek.com/" target="_blank" class="data-source-link">
+            访问 DeepSeek 官网
+          </a>
+        </div>
+
+        <div class="data-source">
+          <div class="data-source-name">硅基流动 SiliconFlow</div>
+          <div class="data-source-desc">
+            提供 DeepSeek 模型的API服务,国内直连,速度快,支持免费额度。
+          </div>
+          <a href="https://siliconflow.cn/" target="_blank" class="data-source-link">
+            访问硅基流动官网
+          </a>
+        </div>
+      </div>
+
+      <!-- 第三方数据聚合 -->
+      <div class="section">
+        <h2 class="section-title">🔌 第三方数据聚合服务</h2>
+
+        <div class="data-source">
+          <div class="data-source-name">60s-api</div>
+          <div class="data-source-desc">
+            轻量级API聚合服务,提供黄金价格数据的快速获取接口,支持自动降级策略。
+          </div>
+          <a href="https://github.com/60s-api" target="_blank" class="data-source-link">
+            查看 60s-api 项目
+          </a>
+        </div>
+      </div>
+
+      <!-- 免责声明 -->
+      <div class="disclaimer">
+        <div class="disclaimer-title">⚠️ 免责声明</div>
+        <div class="disclaimer-text">
+          <p>1. 本站所有数据均来自公开渠道,仅供参考,不构成投资建议。</p>
+          <p>2. 黄金价格数据可能存在延迟,实际交易价格以各平台实时报价为准。</p>
+          <p>3. 市场有风险,投资需谨慎。请根据自身风险承受能力做出投资决策。</p>
+          <p>4. 本站不对数据的准确性、完整性和及时性做任何明示或暗示的保证。</p>
+          <p>5. 使用本站数据所造成的任何损失,本站不承担任何责任。</p>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="index.html" class="back-btn">返回首页</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 黄金监控站 | <a href="index.html">返回首页</a> | 数据来源声明</p>
+    </div>
+  </div>
+</body>
+</html>

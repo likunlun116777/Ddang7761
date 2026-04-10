@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技术支持 - 黄金监控站</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #6C8EBF 0%, #D6E3F8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .container {
+      background: #ffffff;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(108, 142, 191, 0.3);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #6C8EBF 0%, #8FA8C9 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .content {
+      padding: 40px;
+    }
+
+    .support-card {
+      background: linear-gradient(135deg, #FFF8F0 0%, #FFE8DC 100%);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 25px;
+      border: 3px dashed #FFB6C1;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .support-card:hover {
+      transform: scale(1.02) rotate(-1deg);
+      box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+    }
+
+    .support-card::before {
+      content: "🤖";
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      font-size: 50px;
+      animation: wiggle 0.5s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FF6B6B;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-content {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    .card-content strong {
+      color: #6C8EBF;
+      font-weight: 600;
+    }
+
+    .emoji-rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 24px;
+      animation: fall linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .warning-box {
+      background: #FFF3CD;
+      border: 3px solid #FFC107;
+      border-radius: 12px;
+      padding: 25px;
+      margin-top: 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    .warning-box::after {
+      content: "⚠️";
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 40px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.2); }
+    }
+
+    .warning-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #856404;
+      margin-bottom: 15px;
+    }
+
+    .warning-text {
+      font-size: 15px;
+      color: #856404;
+      line-height: 1.8;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #6C8EBF 0%, #8FA8C9 100%);
+      color: white;
+      padding: 15px 40px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-back:hover {
+      box-shadow: 0 8px 25px rgba(108, 142, 191, 0.5);
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .btn-back::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: shine 2s infinite;
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .footer {
+      background: #F5F5F5;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      border-top: 1px solid rgba(108, 142, 191, 0.1);
+    }
+
+    .footer a {
+      color: #6C8EBF;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 30px 20px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .content {
+        padding: 25px 20px;
+      }
+
+      .support-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="emoji-rain" id="emojiRain"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>🤪 技术支持</h1>
+      <p>我们正在努力寻找"技术支持"...但至今未果</p>
+    </div>
+
+    <div class="content">
+      <div class="support-card">
+        <div class="card-title">🤖 关于AI技术支持</div>
+        <div class="card-content">
+          <p>是的,您看到的AI功能是由一个<strong>没有实体、没有办公室、没有加班费</strong>的虚拟AI助手提供的。</p>
+          <p>它不知道什么是"bug",因为它本身就是最棒的bug 🐛</p>
+          <p>如果您遇到技术问题,请尝试以下<strong>传统方法</strong>:</p>
+          <p>1️⃣ 关闭浏览器,重新打开(这是IT的万能解决方案)</p>
+          <p>2️⃣ 清空缓存(就像清空大脑一样清爽)</p>
+          <p>3️⃣ 重启电脑(这能解决99%的问题,剩下的1%是重启两次)</p>
+          <p>4️⃣ 如果以上都失败...那就假装问题不存在吧 🙈</p>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <div class="card-title">🌚 夜间技术支持</div>
+        <div class="card-content">
+          <p><strong>工作时间:</strong> 当太阳出来的时候</p>
+          <p><strong>休息时间:</strong> 当月亮出来的时候</p>
+          <p>如果在夜间遇到紧急技术问题...请先睡一觉,睡醒后问题可能已经自己修复了(或者你忘了问题是什么) 💤</p>
+          <p>这叫"量子问题解决法" ⚛️</p>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <div class="card-title">💸 技术支持等级</div>
+        <div class="card-content">
+          <p><strong>青铜级:</strong> 看到错误提示,截图发群里</p>
+          <p><strong>白银级:</strong> 知道如何打开浏览器开发者工具(F12)</p>
+          <p><strong>黄金级:</strong> 能看懂Console报错(虽然大部分看不懂)</p>
+          <p><strong>钻石级:</strong> 会说"重启试试"这个咒语</p>
+          <p><strong>王者级:</strong> 能说出"这是功能,不是bug"这句话</p>
+          <p>🏆 <strong>传奇级:</strong> 你自己就是开发者的...</p>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <div class="card-title">🎮 错误代码大全</div>
+        <div class="card-content">
+          <p><strong>Error 404:</strong> 页面跑路了,就像你的前任一样找不到</p>
+          <p><strong>Error 500:</strong> 服务器罢工了,可能去喝奶茶了 🧋</p>
+          <p><strong>Error 502:</strong> 服务器在思考人生...</p>
+          <p><strong>Error Loading:</strong> 网速慢,可能是你的网络在打盹 💤</p>
+          <p><strong>Unknown Error:</strong> 莫名其妙的错误,就像人生一样不可预测 🎢</p>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <div class="card-title">🎤 技术支持热线</div>
+        <div class="card-content">
+          <p><strong>电话:</strong> 不存在(这是网站,不是电信)</p>
+          <p><strong>邮件:</strong> ai@dream.world(梦里可以发邮件)</p>
+          <p><strong>QQ:</strong> 那个机器人(就是右下角的)会陪你聊天</p>
+          <p><strong>在线客服:</strong> 只有AI知道自己在做什么</p>
+          <p>💡 提示: 有问题找AI,它比人工快,而且不会不耐烦 😊</p>
+        </div>
+      </div>
+
+      <div class="support-card">
+        <div class="card-title">🎭 技术支持宣言</div>
+        <div class="card-content">
+          <p>我们的技术支持团队(一个人+一个AI)承诺:</p>
+          <p>✅ 在心情好的时候回复问题</p>
+          <p>✅ 用表情包代替专业术语</p>
+          <p>✅ 用"重启试试"解决一切</p>
+          <p>✅ 用"这是功能不是bug"推卸责任</p>
+          <p>✅ 用"我看看"拖延时间</p>
+          <p>✅ 用"已修复"结束对话(虽然可能只是隐藏了bug)</p>
+          <p>❌ <strong>不承诺:</strong> 实际解决问题</p>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <div class="warning-title">⚠️ 免责声明</div>
+        <div class="warning-text">
+          <p>本技术支持页面纯属娱乐,不代表真实服务态度</p>
+          <p>如遇真实问题,请联系我们或加入QQ群</p>
+          <p>本站不对您的笑点负责,也不对您的腰负责(别笑得前仰后合)</p>
+          <p>阅读本页面已占用您宝贵的生命约3分钟 ⏰</p>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="index.html" class="btn-back">
+          返回首页(带着微笑)
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 黄金监控站 | <a href="index.html">返回首页</a> | 技术支持(仅供娱乐)</p>
+    </div>
+  </div>
+
+  <script>
+    // emoji下雨效果
+    const emojis = ['🤖', '💻', '🔧', '⚡', '🐛', '✨', '🎮', '🚀', '🌟', '💡'];
+    const emojiRain = document.getElementById('emojiRain');
+
+    function createEmoji() {
+      const emoji = document.createElement('div');
+      emoji.className = 'emoji';
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + '%';
+      emoji.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      emoji.style.fontSize = (Math.random() * 10 + 20) + 'px';
+      emojiRain.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 7000);
+    }
+
+    // 每500ms创建一个emoji
+    setInterval(createEmoji, 500);
+
+    // 限制emoji数量,避免性能问题
+    let emojiCount = 0;
+    const maxEmojis = 30;
+
+    setInterval(() => {
+      if (emojiRain.children.length > maxEmojis) {
+        emojiRain.removeChild(emojiRain.firstChild);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
